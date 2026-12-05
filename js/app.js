@@ -4,6 +4,7 @@ const grade = document.getElementById("grade");
 const dataAtual = document.getElementById("data-atual");
 const dialogo = document.getElementById("detalhe");
 const conteudo = document.getElementById("detalhe-conteudo");
+const tituloBase = document.title;
 
 let offset = 0;
 
@@ -15,6 +16,10 @@ function dataSelecionada() {
 }
 
 const estrelas = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+const classeElemento = (s) => `elem-${s.elemento.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")}`;
+
+// Signo indicado no caminho da URL (/aries, /touro...), ou undefined na página inicial.
+const signoDaUrl = () => SIGNOS.find((s) => s.id === location.pathname.replace(/^\/|\/$/g, "").toLowerCase());
 
 function renderGrade() {
   const data = dataSelecionada();
@@ -26,9 +31,9 @@ function renderGrade() {
   grade.innerHTML = "";
   for (const signo of SIGNOS) {
     const h = horoscopo(signo.id, data);
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = `card elem-${signo.elemento.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")}`;
+    const card = document.createElement("a");
+    card.href = `/${signo.id}`;
+    card.className = `card ${classeElemento(signo)}`;
     card.id = `signo-${signo.id}`;
     card.innerHTML = `
       <span class="simbolo" aria-hidden="true">${signo.simbolo}</span>
@@ -37,13 +42,18 @@ function renderGrade() {
       <span class="estrelas" title="Energia do dia">${estrelas(h.humor)}</span>
       <span class="resumo">${h.geral}</span>
     `;
-    card.addEventListener("click", () => abrir(signo));
+    card.addEventListener("click", (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // nova aba continua funcionando
+      e.preventDefault();
+      navegar(signo);
+    });
     grade.appendChild(card);
   }
 }
 
 function abrir(signo) {
   const h = horoscopo(signo.id, dataSelecionada());
+  document.title = `${signo.nome} · ${tituloBase}`;
   conteudo.innerHTML = `
     <h2><span aria-hidden="true">${signo.simbolo}</span> ${signo.nome}</h2>
     <p class="periodo">${periodo(signo)} · ${signo.elemento}</p>
@@ -57,8 +67,26 @@ function abrir(signo) {
       <li><strong>Cor do dia:</strong> ${h.cor}</li>
       <li><strong>Combina com:</strong> ${h.combina}</li>
     </ul>
+    <p class="api">JSON: <a href="/api/horoscopo/${signo.id}" target="_blank" rel="noopener">/api/horoscopo/${signo.id}</a></p>
   `;
-  dialogo.showModal();
+  if (!dialogo.open) dialogo.showModal();
+}
+
+// Troca a URL para /signo (ou /) e sincroniza o diálogo.
+function navegar(signo) {
+  const destino = signo ? `/${signo.id}` : "/";
+  if (location.pathname !== destino) history.pushState(null, "", destino);
+  sincronizar();
+}
+
+function sincronizar() {
+  const signo = signoDaUrl();
+  if (signo) {
+    abrir(signo);
+  } else {
+    document.title = tituloBase;
+    if (dialogo.open) dialogo.close();
+  }
 }
 
 document.querySelectorAll(".datas button").forEach((btn) => {
@@ -80,10 +108,14 @@ document.getElementById("form-nascimento").addEventListener("submit", (e) => {
   document.querySelectorAll(".card.destaque").forEach((c) => c.classList.remove("destaque"));
   card.classList.add("destaque");
   card.scrollIntoView({ behavior: "smooth", block: "center" });
-  abrir(signo);
+  navegar(signo);
 });
 
 dialogo.querySelector(".fechar").addEventListener("click", () => dialogo.close());
 dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
+// Fechar (botão, clique fora ou Esc) volta a URL para a página inicial.
+dialogo.addEventListener("close", () => { if (signoDaUrl()) navegar(null); });
+window.addEventListener("popstate", sincronizar);
 
 renderGrade();
+sincronizar();

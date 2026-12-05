@@ -9,14 +9,30 @@ Página estática com o horóscopo diário dos 12 signos.
 
 Os textos são montados no navegador a partir de um banco de frases em português
 (`js/horoscopo.js`), sorteadas de forma determinística pela data e pelo signo:
-o mesmo dia sempre mostra o mesmo texto, e ele muda sozinho à meia-noite. Não há servidor nem API.
+o mesmo dia sempre mostra o mesmo texto, e ele muda sozinho à meia-noite. Não há API externa.
 
 ## Rodar localmente
 
-Como usa módulos ES, abra por um servidor HTTP (não direto pelo `file://`):
+Precisa de Node 18 ou mais novo. Não há dependências para instalar.
 
 ```powershell
-python -m http.server 8000
+npm start
 ```
 
-Depois acesse http://localhost:8000.
+Depois acesse http://localhost:8000. Para outra porta, defina `PORT` antes de rodar.
+
+## Endpoints
+
+Cada signo tem a própria página e o próprio endpoint JSON. Os ids são
+`aries`, `touro`, `gemeos`, `cancer`, `leao`, `virgem`, `libra`, `escorpiao`,
+`sagitario`, `capricornio`, `aquario` e `peixes`.
+
+| Rota | Retorno |
+| --- | --- |
+| `GET /` | Página com os 12 signos |
+| `GET /:signo` | Página já aberta no signo, ex.: `/aries` |
+| `GET /api/signos` | Lista dos signos com período, elemento e links |
+| `GET /api/horoscopo/:signo` | Horóscopo de hoje em JSON |
+| `GET /api/horoscopo/:signo?data=AAAA-MM-DD` | Horóscopo de outra data |
+
+Signo inexistente devolve 404 e data inválida devolve 400, ambos com um campo `erro`.

@@ -58,7 +58,7 @@ button { font: inherit; cursor: pointer; }
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem;
   text-align: left; padding: 1.2rem;
   border-radius: 16px; border: 1px solid var(--borda); border-top: 4px solid var(--cor-elem, var(--borda));
-  background: var(--card); color: var(--texto);
+  background: var(--card); color: var(--texto); text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
@@ -89,5 +89,8 @@ button { font: inherit; cursor: pointer; }
   position: absolute; top: 0.6rem; right: 0.8rem;
   background: none; border: none; color: var(--suave); font-size: 1.8rem;
 }
+
+.api { font-size: 0.8rem; color: var(--suave); margin-top: 1rem; }
+.api a { color: var(--ar); }
 
 .rodape { text-align: center; color: var(--suave); font-size: 0.8rem; padding: 1rem 1rem 2rem; }

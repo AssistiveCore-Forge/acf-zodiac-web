@@ -1,0 +1,13 @@
+{
+  "name": "acf-zodiac-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Horóscopo diário dos 12 signos, com um endpoint por signo",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
