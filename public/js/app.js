@@ -97,9 +97,7 @@ function abrir(signo) {
       <li><strong>Combina com:</strong> ${h.combina}</li>
     </ul>
     <button type="button" class="compartilhar" disabled>📲 Compartilhar nos stories</button>
-    <p class="aviso-story" role="status"></p>
-    <p class="api">JSON: <a href="${caminho(`api/horoscopo/${signo.id}.json`)}" target="_blank" rel="noopener">api/horoscopo/${signo.id}.json</a></p>
-  `;
+    <p class="aviso-story" role="status"></p>  `;
   prepararBotaoStory(signo, h);
   if (!dialogo.open) dialogo.showModal();
 }
@@ -110,8 +108,7 @@ function prepararBotaoStory(signo, h) {
   const aviso = conteudo.querySelector(".aviso-story");
   const data = dataSelecionada();
   const dataTexto = data.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-  const endereco = `${BASE.host}${caminho(`${signo.id}/`)}`.replace(/\/$/, "");
-  const preparo = prepararStory({ signo, horoscopo: h, dataTexto, periodo: periodo(signo), endereco });
+  const preparo = prepararStory({ signo, horoscopo: h, dataTexto, periodo: periodo(signo) });
 
   preparo.then(() => { botao.disabled = false; }, () => { aviso.textContent = "Não foi possível gerar a imagem."; });
   botao.addEventListener("click", async () => {

@@ -98,7 +98,5 @@ button { font: inherit; cursor: pointer; }
 .compartilhar:disabled { opacity: 0.6; cursor: progress; }
 .aviso-story { font-size: 0.85rem; color: var(--suave); min-height: 1em; margin: 0.5rem 0 0; }
 
-.api { font-size: 0.8rem; color: var(--suave); margin-top: 1rem; }
-.api a { color: var(--ar); }
 
 .rodape { text-align: center; color: var(--suave); font-size: 0.8rem; padding: 1rem 1rem 2rem; }

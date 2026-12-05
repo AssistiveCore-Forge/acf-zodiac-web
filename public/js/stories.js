@@ -41,7 +41,7 @@ function bloco(ctx, titulo, texto, y, cor) {
   return yy + 40;
 }
 
-export async function gerarImagemStory({ signo, horoscopo: h, dataTexto, periodo, endereco }) {
+export async function gerarImagemStory({ signo, horoscopo: h, dataTexto, periodo }) {
   const canvas = document.createElement("canvas");
   canvas.width = L;
   canvas.height = A;
@@ -106,11 +106,6 @@ export async function gerarImagemStory({ signo, horoscopo: h, dataTexto, periodo
   ctx.fillStyle = "#f2eefc";
   ctx.font = "500 38px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
   ctx.fillText(`Número da sorte ${h.numero}  ·  Cor ${h.cor}`, L / 2, Math.min(y + 10, 1650));
-
-  // Rodapé
-  ctx.fillStyle = "#b9b2d8";
-  ctx.font = "36px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
-  ctx.fillText(endereco, L / 2, A - 110);
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 }
