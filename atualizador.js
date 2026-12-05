@@ -14,7 +14,7 @@
 import { mkdir, readFile, writeFile, rename, access } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SIGNOS, horoscopo, chaveData } from "./js/horoscopo.js";
+import { SIGNOS, horoscopo, chaveData } from "./public/js/horoscopo.js";
 
 const PASTA = fileURLToPath(new URL("./dados/", import.meta.url));
 const arquivo = (chave) => join(PASTA, `${chave}.json`);

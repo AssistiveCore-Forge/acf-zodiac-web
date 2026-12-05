@@ -21,6 +21,23 @@ npm start
 
 Depois acesse http://localhost:8000. Para outra porta, defina `PORT` antes de rodar.
 
+## Estrutura
+
+- `public/`: o site (HTML, CSS e JS do navegador). `public/js/horoscopo.js` é o gerador, usado também no servidor.
+- `api/`: funções serverless da Vercel, uma por endpoint.
+- `lib/api.js`: lógica da API, usada pelas funções da Vercel e pelo `server.js`.
+- `server.js`: servidor local, equivalente ao que a Vercel faz.
+- `atualizador.js` e `dados/`: geração diária, feita pelo GitHub Actions.
+
+## Deploy na Vercel
+
+O `vercel.json` publica `public/` como site estático, as rotas `/aries`, `/touro` etc.
+como a página principal, e `api/` como funções com acesso aos arquivos de `dados/`.
+O "hoje" da API é calculado no fuso de Brasília, mesmo com a Vercel rodando em UTC.
+
+Com o projeto ligado ao repositório do GitHub, cada commit diário do Actions dispara
+um novo deploy, então o site publicado sempre tem o dia atual.
+
 ## Endpoints
 
 Cada signo tem a própria página e o próprio endpoint JSON. Os ids são
