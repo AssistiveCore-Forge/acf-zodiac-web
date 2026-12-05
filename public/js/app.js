@@ -1,4 +1,5 @@
 import { SIGNOS, horoscopo, signoPorData, periodo, chaveData } from "./horoscopo.js";
+import { prepararStory, compartilharStory } from "./stories.js";
 
 const grade = document.getElementById("grade");
 const dataAtual = document.getElementById("data-atual");
@@ -95,9 +96,32 @@ function abrir(signo) {
       <li><strong>Cor do dia:</strong> ${h.cor}</li>
       <li><strong>Combina com:</strong> ${h.combina}</li>
     </ul>
+    <button type="button" class="compartilhar" disabled>📲 Compartilhar nos stories</button>
+    <p class="aviso-story" role="status"></p>
     <p class="api">JSON: <a href="${caminho(`api/horoscopo/${signo.id}.json`)}" target="_blank" rel="noopener">api/horoscopo/${signo.id}.json</a></p>
   `;
+  prepararBotaoStory(signo, h);
   if (!dialogo.open) dialogo.showModal();
+}
+
+// A imagem é gerada assim que o signo abre, para o toque no botão compartilhar na hora.
+function prepararBotaoStory(signo, h) {
+  const botao = conteudo.querySelector(".compartilhar");
+  const aviso = conteudo.querySelector(".aviso-story");
+  const data = dataSelecionada();
+  const dataTexto = data.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+  const endereco = `${BASE.host}${caminho(`${signo.id}/`)}`.replace(/\/$/, "");
+  const preparo = prepararStory({ signo, horoscopo: h, dataTexto, periodo: periodo(signo), endereco });
+
+  preparo.then(() => { botao.disabled = false; }, () => { aviso.textContent = "Não foi possível gerar a imagem."; });
+  botao.addEventListener("click", async () => {
+    const resultado = await compartilharStory(await preparo);
+    if (resultado === "baixado") {
+      aviso.textContent = "Imagem baixada. Abra o Instagram, crie um story e escolha a imagem na galeria.";
+    } else if (resultado === "compartilhado") {
+      aviso.textContent = "";
+    }
+  });
 }
 
 // Troca a URL para .../signo/ (ou a raiz) e sincroniza o diálogo.

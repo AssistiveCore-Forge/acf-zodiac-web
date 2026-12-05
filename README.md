@@ -6,6 +6,10 @@ Site estático com o horóscopo diário dos 12 signos, publicado no GitHub Pages
 - Clique num signo para ver amor, trabalho, saúde, número da sorte, cor e signo que combina.
 - Navegação entre ontem, hoje e amanhã.
 - Campo de data de nascimento para descobrir o signo.
+- Botão "Compartilhar nos stories": gera uma imagem 1080x1920 do signo do dia e abre o
+  compartilhamento do celular, onde o Instagram oferece "Story". Sem esse recurso
+  (ex.: no computador), a imagem é baixada para postar manualmente. O Instagram não tem
+  API para um site postar direto nos stories, por isso o caminho é a imagem.
 
 Os textos vêm de um banco de frases em português (`public/js/horoscopo.js`), sorteadas
 de forma determinística pela data e pelo signo: o mesmo dia sempre mostra o mesmo texto.
