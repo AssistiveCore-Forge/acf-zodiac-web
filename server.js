@@ -3,13 +3,17 @@
 //   GET /                         página com os 12 signos
 //   GET /:signo                   página já aberta no signo (ex.: /aries)
 //   GET /api/signos               lista dos signos
+//   GET /api/horoscopo            horóscopo do dia de todos os signos (?data=AAAA-MM-DD opcional)
 //   GET /api/horoscopo/:signo     horóscopo do dia em JSON (?data=AAAA-MM-DD opcional)
+//
+// Os textos vêm do atualizador, que roda à meia-noite e salva cada dia em dados/.
 
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SIGNOS, horoscopo, chaveData, periodo } from "./js/horoscopo.js";
+import { SIGNOS, chaveData, periodo } from "./js/horoscopo.js";
+import { obterDia, iniciarAgendamento } from "./atualizador.js";
 
 const RAIZ = fileURLToPath(new URL(".", import.meta.url));
 const PORTA = Number(process.env.PORT) || 8000;
@@ -98,12 +102,19 @@ async function tratar(req, res) {
     if (partes[1] === "signos" && partes.length === 2) {
       return json(res, 200, SIGNOS.map(resumoSigno));
     }
-    if (partes[1] === "horoscopo" && partes.length === 3) {
-      const signo = SIGNOS.find((s) => s.id === partes[2].toLowerCase());
-      if (!signo) return json(res, 404, { erro: `Signo "${partes[2]}" não existe.`, signos: SIGNOS.map((s) => s.id) });
+    if (partes[1] === "horoscopo" && partes.length <= 3) {
+      const signo = partes[2] && SIGNOS.find((s) => s.id === partes[2].toLowerCase());
+      if (partes[2] && !signo) return json(res, 404, { erro: `Signo "${partes[2]}" não existe.`, signos: SIGNOS.map((s) => s.id) });
       const data = lerData(url.searchParams.get("data"));
       if (!data) return json(res, 400, { erro: "Use ?data=AAAA-MM-DD com uma data válida." });
-      return json(res, 200, { ...resumoSigno(signo), data: chaveData(data), horoscopo: horoscopo(signo.id, data) });
+      const dia = await obterDia(data);
+      if (!signo) return json(res, 200, dia);
+      return json(res, 200, {
+        ...resumoSigno(signo),
+        data: dia.data,
+        atualizadoEm: dia.atualizadoEm,
+        horoscopo: dia.signos[signo.id],
+      });
     }
     return json(res, 404, { erro: "Endpoint não encontrado." });
   }
@@ -120,6 +131,8 @@ async function tratar(req, res) {
 
   naoEncontrado(res);
 }
+
+await iniciarAgendamento();
 
 servidor.listen(PORTA, () => {
   console.log(`Horóscopo rodando em http://localhost:${PORTA}`);

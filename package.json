@@ -5,7 +5,8 @@
   "description": "Horóscopo diário dos 12 signos, com um endpoint por signo",
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "atualizar": "node atualizador.js"
   },
   "engines": {
     "node": ">=18"

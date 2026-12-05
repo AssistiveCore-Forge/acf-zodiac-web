@@ -1,4 +1,4 @@
-import { SIGNOS, horoscopo, signoPorData, periodo } from "./horoscopo.js";
+import { SIGNOS, horoscopo, signoPorData, periodo, chaveData } from "./horoscopo.js";
 
 const grade = document.getElementById("grade");
 const dataAtual = document.getElementById("data-atual");
@@ -7,6 +7,24 @@ const conteudo = document.getElementById("detalhe-conteudo");
 const tituloBase = document.title;
 
 let offset = 0;
+let dia = null; // { data, atualizadoEm, signos: { aries: {...}, ... } }
+
+// Busca o dia no servidor (que atualiza à meia-noite). Se a API não responder,
+// por exemplo com o site aberto por um servidor estático, gera localmente.
+async function carregarDia(data) {
+  const chave = chaveData(data);
+  try {
+    const resp = await fetch(`/api/horoscopo?data=${chave}`);
+    if (!resp.ok) throw new Error(resp.statusText);
+    return await resp.json();
+  } catch {
+    return {
+      data: chave,
+      atualizadoEm: null,
+      signos: Object.fromEntries(SIGNOS.map((s) => [s.id, horoscopo(s.id, data)])),
+    };
+  }
+}
 
 function dataSelecionada() {
   const d = new Date();
@@ -21,8 +39,11 @@ const classeElemento = (s) => `elem-${s.elemento.toLowerCase().normalize("NFD").
 // Signo indicado no caminho da URL (/aries, /touro...), ou undefined na página inicial.
 const signoDaUrl = () => SIGNOS.find((s) => s.id === location.pathname.replace(/^\/|\/$/g, "").toLowerCase());
 
-function renderGrade() {
+async function renderGrade() {
   const data = dataSelecionada();
+  const carregado = await carregarDia(data);
+  if (carregado.data !== chaveData(dataSelecionada())) return; // outro clique chegou antes
+  dia = carregado;
   const texto = data.toLocaleDateString("pt-BR", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
@@ -30,7 +51,7 @@ function renderGrade() {
 
   grade.innerHTML = "";
   for (const signo of SIGNOS) {
-    const h = horoscopo(signo.id, data);
+    const h = dia.signos[signo.id];
     const card = document.createElement("a");
     card.href = `/${signo.id}`;
     card.className = `card ${classeElemento(signo)}`;
@@ -52,7 +73,7 @@ function renderGrade() {
 }
 
 function abrir(signo) {
-  const h = horoscopo(signo.id, dataSelecionada());
+  const h = dia.signos[signo.id];
   document.title = `${signo.nome} · ${tituloBase}`;
   conteudo.innerHTML = `
     <h2><span aria-hidden="true">${signo.simbolo}</span> ${signo.nome}</h2>
@@ -93,7 +114,7 @@ document.querySelectorAll(".datas button").forEach((btn) => {
   btn.addEventListener("click", () => {
     offset = Number(btn.dataset.offset);
     document.querySelectorAll(".datas button").forEach((b) => b.classList.toggle("ativo", b === btn));
-    renderGrade();
+    renderGrade().then(() => { if (dialogo.open) sincronizar(); });
   });
 });
 
@@ -117,5 +138,18 @@ dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.clo
 dialogo.addEventListener("close", () => { if (signoDaUrl()) navegar(null); });
 window.addEventListener("popstate", sincronizar);
 
-renderGrade();
+// Quem deixar a página aberta vê o horóscopo novo logo após a meia-noite.
+function agendarVirada() {
+  const agora = new Date();
+  const proxima = new Date(agora);
+  proxima.setHours(24, 0, 5, 0); // alguns segundos depois do servidor
+  setTimeout(async () => {
+    await renderGrade();
+    if (dialogo.open) sincronizar();
+    agendarVirada();
+  }, proxima - agora);
+}
+
+await renderGrade();
 sincronizar();
+agendarVirada();
