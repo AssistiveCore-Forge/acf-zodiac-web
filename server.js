@@ -16,6 +16,7 @@ const TIPOS = {
   ".ico": "image/x-icon",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".webmanifest": "application/manifest+json",
 };
 
 const tipo = (arquivo) => TIPOS[extname(arquivo)] || "application/octet-stream";

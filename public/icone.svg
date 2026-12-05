@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="fundo" cx="50%" cy="0%" r="110%">
+      <stop offset="0" stop-color="#302b63"/>
+      <stop offset="1" stop-color="#0f0c29"/>
+    </radialGradient>
+    <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a3"/>
+      <stop offset="1" stop-color="#ffc93c"/>
+    </linearGradient>
+    <mask id="crescente">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="38" cy="25" r="16" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#fundo)"/>
+  <!-- lua crescente -->
+  <circle cx="29" cy="33" r="18" fill="url(#ouro)" mask="url(#crescente)"/>
+  <!-- estrela de quatro pontas -->
+  <path d="M44 15 L46 22 L53 24 L46 26 L44 33 L42 26 L35 24 L42 22 Z" fill="#ffd86b"/>
+  <!-- estrelinhas nas cores dos elementos -->
+  <circle cx="51" cy="14" r="2" fill="#8ecbff"/>
+  <circle cx="14" cy="13" r="1.6" fill="#b49bff"/>
+  <circle cx="54" cy="55" r="1.4" fill="#ff7a59"/>
+  <circle cx="12" cy="53" r="1.4" fill="#8fd18b"/>
+</svg>
