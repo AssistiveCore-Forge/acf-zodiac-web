@@ -40,13 +40,18 @@ Signo inexistente devolve 404 e data inválida devolve 400, ambos com um campo `
 
 ## Atualização diária
 
-O `atualizador.js` roda junto com o servidor. À meia-noite (horário local da máquina)
-ele gera o horóscopo dos 12 signos e salva em `dados/AAAA-MM-DD.json`; o servidor
-responde a partir desses arquivos, e cada resposta traz `atualizadoEm`.
+A geração roda no GitHub Actions (`.github/workflows/horoscopo-diario.yml`), todo dia
+às 00:00 de Brasília (03:00 UTC). O workflow executa o `atualizador.js`, que gera o
+horóscopo dos 12 signos em `dados/AAAA-MM-DD.json`, e faz commit dos arquivos novos
+no repositório. O servidor responde a partir desses arquivos, e cada resposta traz `atualizadoEm`.
 
-- Ao iniciar, o servidor já gera hoje e amanhã, então nada se perde se ele ficou desligado na virada.
+- O workflow gera hoje e amanhã, então um atraso do agendamento do GitHub não deixa o site sem o dia.
+- Arquivos que já existem são mantidos; para regerar, rode o workflow manualmente em
+  **Actions → Horóscopo diário → Run workflow** marcando "Regerar".
+- Para o servidor local pegar os arquivos novos, faça `git pull`. Se o arquivo do dia não
+  existir, o servidor gera o mesmo texto na memória, então a página nunca fica vazia.
 - Quem estiver com a página aberta vê o texto novo logo após a meia-noite, sem recarregar.
-- Só ontem, hoje e amanhã ficam salvos automaticamente; consultas a outras datas são geradas na hora.
-- Para gerar um dia manualmente: `npm run atualizar` (hoje) ou `npm run atualizar -- 2026-12-25`.
+- Para gerar localmente: `npm run atualizar` (hoje e amanhã), `npm run atualizar -- 2026-12-25`
+  ou `npm run atualizar -- --forcar`.
 
 Para trocar os textos gerados por uma fonte externa, altere `gerarConteudo()` em `atualizador.js`.

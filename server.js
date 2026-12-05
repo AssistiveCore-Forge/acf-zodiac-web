@@ -6,14 +6,14 @@
 //   GET /api/horoscopo            horóscopo do dia de todos os signos (?data=AAAA-MM-DD opcional)
 //   GET /api/horoscopo/:signo     horóscopo do dia em JSON (?data=AAAA-MM-DD opcional)
 //
-// Os textos vêm do atualizador, que roda à meia-noite e salva cada dia em dados/.
+// Os textos vêm de dados/AAAA-MM-DD.json, gerados todo dia à meia-noite pelo GitHub Actions.
 
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SIGNOS, chaveData, periodo } from "./js/horoscopo.js";
-import { obterDia, iniciarAgendamento } from "./atualizador.js";
+import { obterDia } from "./atualizador.js";
 
 const RAIZ = fileURLToPath(new URL(".", import.meta.url));
 const PORTA = Number(process.env.PORT) || 8000;
@@ -131,8 +131,6 @@ async function tratar(req, res) {
 
   naoEncontrado(res);
 }
-
-await iniciarAgendamento();
 
 servidor.listen(PORTA, () => {
   console.log(`Horóscopo rodando em http://localhost:${PORTA}`);

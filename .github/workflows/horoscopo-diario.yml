@@ -1,0 +1,50 @@
+name: Horóscopo diário
+
+# Gera o horóscopo dos 12 signos à meia-noite de Brasília e faz commit em dados/.
+# 03:00 UTC = 00:00 em Brasília (o Brasil não tem horário de verão desde 2019).
+# O agendamento do GitHub pode atrasar alguns minutos; por isso o dia seguinte
+# também é gerado com antecedência.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Regerar mesmo se o arquivo do dia já existir"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: horoscopo-diario
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Gerar horóscopo de hoje e amanhã
+        run: npm run atualizar -- ${{ inputs.forcar && '--forcar' || '' }}
+
+      - name: Commit dos arquivos gerados
+        run: |
+          git add dados/
+          if git diff --cached --quiet; then
+            echo "Nada novo para salvar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Horóscopo de $(date +%F)"
+          git pull --rebase
+          git push
