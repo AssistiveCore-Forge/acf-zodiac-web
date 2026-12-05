@@ -1,12 +1,16 @@
 name: Horóscopo diário
 
-# Gera o horóscopo dos 12 signos à meia-noite de Brasília e faz commit em dados/.
+# Todo dia à meia-noite de Brasília: gera o horóscopo dos 12 signos, faz commit
+# em dados/ e publica o site no GitHub Pages. Também publica a cada push na main.
 # 03:00 UTC = 00:00 em Brasília (o Brasil não tem horário de verão desde 2019).
 # O agendamento do GitHub pode atrasar alguns minutos; por isso o dia seguinte
-# também é gerado com antecedência.
+# também é gerado com antecedência, e a página gera o texto localmente se o JSON
+# do dia ainda não estiver publicado.
 on:
   schedule:
     - cron: "0 3 * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       forcar:
@@ -16,6 +20,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: horoscopo-diario
@@ -36,6 +42,7 @@ jobs:
       - name: Gerar horóscopo de hoje e amanhã
         run: npm run atualizar -- ${{ inputs.forcar && '--forcar' || '' }}
 
+      # Commits feitos com o GITHUB_TOKEN não disparam outro workflow, então não há loop.
       - name: Commit dos arquivos gerados
         run: |
           git add dados/
@@ -48,3 +55,23 @@ jobs:
           git commit -m "Horóscopo de $(date +%F)"
           git pull --rebase
           git push
+
+      - name: Montar o site
+        run: npm run build
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+  publicar:
+    needs: gerar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

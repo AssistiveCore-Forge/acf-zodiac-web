@@ -3,7 +3,7 @@
 // Quem roda isto todo dia à meia-noite é o GitHub Actions
 // (.github/workflows/horoscopo-diario.yml): ele gera o horóscopo dos 12 signos,
 // salva em dados/AAAA-MM-DD.json e faz commit no repositório.
-// O servidor só lê esses arquivos; se um dia não tiver arquivo, gera na memória.
+// O build (scripts/build.js) publica esses arquivos no GitHub Pages; sem arquivo, gera na memória.
 // Para trocar o gerador por uma fonte externa no futuro, basta mudar gerarConteudo().
 //
 // Uso manual:

@@ -6,15 +6,19 @@ const dialogo = document.getElementById("detalhe");
 const conteudo = document.getElementById("detalhe-conteudo");
 const tituloBase = document.title;
 
+// Raiz do site, que no GitHub Pages fica em /<repositório>/. Tudo é montado a partir dela.
+const BASE = new URL("../", import.meta.url);
+const caminho = (sub = "") => `${BASE.pathname}${sub}`;
+
 let offset = 0;
 let dia = null; // { data, atualizadoEm, signos: { aries: {...}, ... } }
 
-// Busca o dia no servidor (que atualiza à meia-noite). Se a API não responder,
-// por exemplo com o site aberto por um servidor estático, gera localmente.
+// Busca o JSON do dia publicado pelo GitHub Actions. Se ainda não existir
+// (ex.: logo após a meia-noite, antes do deploy), gera o mesmo texto localmente.
 async function carregarDia(data) {
   const chave = chaveData(data);
   try {
-    const resp = await fetch(`/api/horoscopo?data=${chave}`);
+    const resp = await fetch(new URL(`api/horoscopo/${chave}.json`, BASE));
     if (!resp.ok) throw new Error(resp.statusText);
     return await resp.json();
   } catch {
@@ -36,8 +40,11 @@ function dataSelecionada() {
 const estrelas = (n) => "★".repeat(n) + "☆".repeat(5 - n);
 const classeElemento = (s) => `elem-${s.elemento.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")}`;
 
-// Signo indicado no caminho da URL (/aries, /touro...), ou undefined na página inicial.
-const signoDaUrl = () => SIGNOS.find((s) => s.id === location.pathname.replace(/^\/|\/$/g, "").toLowerCase());
+// Signo indicado no caminho da URL (.../aries/, .../touro/), ou undefined na página inicial.
+const signoDaUrl = () => {
+  const resto = location.pathname.startsWith(BASE.pathname) ? location.pathname.slice(BASE.pathname.length) : "";
+  return SIGNOS.find((s) => s.id === resto.replace(/\/$/, "").toLowerCase());
+};
 
 async function renderGrade() {
   const data = dataSelecionada();
@@ -53,7 +60,7 @@ async function renderGrade() {
   for (const signo of SIGNOS) {
     const h = dia.signos[signo.id];
     const card = document.createElement("a");
-    card.href = `/${signo.id}`;
+    card.href = caminho(`${signo.id}/`);
     card.className = `card ${classeElemento(signo)}`;
     card.id = `signo-${signo.id}`;
     card.innerHTML = `
@@ -88,14 +95,14 @@ function abrir(signo) {
       <li><strong>Cor do dia:</strong> ${h.cor}</li>
       <li><strong>Combina com:</strong> ${h.combina}</li>
     </ul>
-    <p class="api">JSON: <a href="/api/horoscopo/${signo.id}" target="_blank" rel="noopener">/api/horoscopo/${signo.id}</a></p>
+    <p class="api">JSON: <a href="${caminho(`api/horoscopo/${signo.id}.json`)}" target="_blank" rel="noopener">api/horoscopo/${signo.id}.json</a></p>
   `;
   if (!dialogo.open) dialogo.showModal();
 }
 
-// Troca a URL para /signo (ou /) e sincroniza o diálogo.
+// Troca a URL para .../signo/ (ou a raiz) e sincroniza o diálogo.
 function navegar(signo) {
-  const destino = signo ? `/${signo.id}` : "/";
+  const destino = signo ? caminho(`${signo.id}/`) : caminho();
   if (location.pathname !== destino) history.pushState(null, "", destino);
   sincronizar();
 }
@@ -142,7 +149,7 @@ window.addEventListener("popstate", sincronizar);
 function agendarVirada() {
   const agora = new Date();
   const proxima = new Date(agora);
-  proxima.setHours(24, 0, 5, 0); // alguns segundos depois do servidor
+  proxima.setHours(24, 0, 5, 0);
   setTimeout(async () => {
     await renderGrade();
     if (dialogo.open) sincronizar();
