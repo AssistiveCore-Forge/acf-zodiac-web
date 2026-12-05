@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horóscopo do Dia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>✨ Horóscopo do Dia</h1>
+    <nav class="datas" aria-label="Escolher dia">
+      <button type="button" data-offset="-1">Ontem</button>
+      <button type="button" data-offset="0" class="ativo">Hoje</button>
+      <button type="button" data-offset="1">Amanhã</button>
+    </nav>
+    <p id="data-atual" class="data-atual"></p>
+
+    <form id="form-nascimento" class="nascimento">
+      <label for="nascimento">Não sabe seu signo? Informe seu aniversário:</label>
+      <input type="date" id="nascimento" required>
+      <button type="submit">Descobrir</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="grade" class="grade" aria-label="Signos"></section>
+  </main>
+
+  <dialog id="detalhe" class="detalhe">
+    <button type="button" class="fechar" aria-label="Fechar">×</button>
+    <div id="detalhe-conteudo"></div>
+  </dialog>
+
+  <footer class="rodape">
+    Textos gerados para entretenimento. Atualizados automaticamente a cada dia.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
