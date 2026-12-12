@@ -1,0 +1,126 @@
+{
+  "data": "2026-12-13",
+  "atualizadoEm": "2026-12-12T17:28:12.008Z",
+  "signos": {
+    "aries": {
+      "geral": "Saturno pede disciplina e recompensa a constância. Alguém próximo pode precisar do seu apoio, esteja disponível.",
+      "amor": "Um convite inesperado pode mexer com o seu coração.",
+      "trabalho": "No trabalho, sua dedicação será notada por quem decide.",
+      "saude": "Atividades que você gosta fazem bem para corpo e mente.",
+      "numero": 18,
+      "cor": "Vermelho",
+      "combina": "Capricórnio",
+      "humor": 5
+    },
+    "touro": {
+      "geral": "O dia traz movimento e algumas surpresas agradáveis. Alguém próximo pode precisar do seu apoio, esteja disponível.",
+      "amor": "Um convite inesperado pode mexer com o seu coração.",
+      "trabalho": "No trabalho, sua dedicação será notada por quem decide.",
+      "saude": "Durma bem: o descanso será seu maior aliado.",
+      "numero": 60,
+      "cor": "Laranja",
+      "combina": "Áries",
+      "humor": 2
+    },
+    "gemeos": {
+      "geral": "A Lua favorece decisões tomadas com calma hoje. Uma conversa franca pode resolver um impasse antigo.",
+      "amor": "Um convite inesperado pode mexer com o seu coração.",
+      "trabalho": "Boa fase para negociar prazos e valores.",
+      "saude": "Para a saúde, beba mais água e faça pausas ao longo do dia.",
+      "numero": 56,
+      "cor": "Vinho",
+      "combina": "Capricórnio",
+      "humor": 2
+    },
+    "cancer": {
+      "geral": "O Sol destaca seus talentos naturais hoje. Bom momento para organizar pendências e abrir espaço para o novo.",
+      "amor": "Dedique tempo de qualidade a quem você ama.",
+      "trabalho": "Uma oportunidade pode aparecer por indicação de um conhecido.",
+      "saude": "Atividades que você gosta fazem bem para corpo e mente.",
+      "numero": 36,
+      "cor": "Vinho",
+      "combina": "Touro",
+      "humor": 3
+    },
+    "leao": {
+      "geral": "O dia começa com uma energia de renovação para você. Bom momento para organizar pendências e abrir espaço para o novo.",
+      "amor": "A relação ganha força quando vocês planejam algo juntos.",
+      "trabalho": "Boa fase para negociar prazos e valores.",
+      "saude": "Para a saúde, beba mais água e faça pausas ao longo do dia.",
+      "numero": 25,
+      "cor": "Laranja",
+      "combina": "Capricórnio",
+      "humor": 1
+    },
+    "virgem": {
+      "geral": "Júpiter amplia suas oportunidades, fique atento aos sinais. Alguém próximo pode precisar do seu apoio, esteja disponível.",
+      "amor": "Ciúmes não combinam com o clima do dia, prefira a confiança.",
+      "trabalho": "Boa fase para negociar prazos e valores.",
+      "saude": "Para a saúde, beba mais água e faça pausas ao longo do dia.",
+      "numero": 45,
+      "cor": "Prata",
+      "combina": "Sagitário",
+      "humor": 1
+    },
+    "libra": {
+      "geral": "Marte dá o impulso que faltava para tirar planos do papel. Pequenas conquistas vão somar mais do que você imagina.",
+      "amor": "Quem está solteiro pode se surpreender com um reencontro.",
+      "trabalho": "Parcerias rendem mais do que esforços solitários agora.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 36,
+      "cor": "Prata",
+      "combina": "Câncer",
+      "humor": 4
+    },
+    "escorpiao": {
+      "geral": "Uma configuração tranquila no céu convida à reflexão. Seu bom humor será contagiante e abrirá portas.",
+      "amor": "Um convite inesperado pode mexer com o seu coração.",
+      "trabalho": "Uma ideia criativa pode resolver um problema da equipe.",
+      "saude": "Atenção à postura e aos ombros tensos.",
+      "numero": 54,
+      "cor": "Lilás",
+      "combina": "Capricórnio",
+      "humor": 3
+    },
+    "sagitario": {
+      "geral": "O dia começa com uma energia de renovação para você. Arrisque um caminho diferente na rotina, ele pode render boas ideias.",
+      "amor": "Um convite inesperado pode mexer com o seu coração.",
+      "trabalho": "Estudos e cursos estão favorecidos.",
+      "saude": "Atividades que você gosta fazem bem para corpo e mente.",
+      "numero": 2,
+      "cor": "Rosa",
+      "combina": "Escorpião",
+      "humor": 4
+    },
+    "capricornio": {
+      "geral": "Júpiter amplia suas oportunidades, fique atento aos sinais. Pequenas conquistas vão somar mais do que você imagina.",
+      "amor": "Quem está solteiro pode se surpreender com um reencontro.",
+      "trabalho": "Boa fase para negociar prazos e valores.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 23,
+      "cor": "Turquesa",
+      "combina": "Gêmeos",
+      "humor": 5
+    },
+    "aquario": {
+      "geral": "O Sol destaca seus talentos naturais hoje. Uma conversa franca pode resolver um impasse antigo.",
+      "amor": "Quem está solteiro pode se surpreender com um reencontro.",
+      "trabalho": "No trabalho, sua dedicação será notada por quem decide.",
+      "saude": "Atenção à postura e aos ombros tensos.",
+      "numero": 24,
+      "cor": "Lilás",
+      "combina": "Câncer",
+      "humor": 2
+    },
+    "peixes": {
+      "geral": "Júpiter amplia suas oportunidades, fique atento aos sinais. Bom momento para organizar pendências e abrir espaço para o novo.",
+      "amor": "No amor, gestos simples falam mais alto que grandes declarações.",
+      "trabalho": "Parcerias rendem mais do que esforços solitários agora.",
+      "saude": "Atenção à postura e aos ombros tensos.",
+      "numero": 56,
+      "cor": "Turquesa",
+      "combina": "Capricórnio",
+      "humor": 3
+    }
+  }
+}
