@@ -1,0 +1,126 @@
+{
+  "data": "2026-12-16",
+  "atualizadoEm": "2026-12-15T22:18:41.992Z",
+  "signos": {
+    "aries": {
+      "geral": "Júpiter amplia suas oportunidades, fique atento aos sinais. É hora de reconhecer o quanto você já avançou.",
+      "amor": "A relação ganha força quando vocês planejam algo juntos.",
+      "trabalho": "No trabalho, sua dedicação será notada por quem decide.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 49,
+      "cor": "Amarelo",
+      "combina": "Libra",
+      "humor": 3
+    },
+    "touro": {
+      "geral": "Saturno pede disciplina e recompensa a constância. Arrisque um caminho diferente na rotina, ele pode render boas ideias.",
+      "amor": "No amor, gestos simples falam mais alto que grandes declarações.",
+      "trabalho": "Uma oportunidade pode aparecer por indicação de um conhecido.",
+      "saude": "Reserve alguns minutos para respirar fundo e desacelerar.",
+      "numero": 51,
+      "cor": "Lilás",
+      "combina": "Leão",
+      "humor": 4
+    },
+    "gemeos": {
+      "geral": "Saturno pede disciplina e recompensa a constância. É hora de reconhecer o quanto você já avançou.",
+      "amor": "A relação ganha força quando vocês planejam algo juntos.",
+      "trabalho": "Parcerias rendem mais do que esforços solitários agora.",
+      "saude": "Durma bem: o descanso será seu maior aliado.",
+      "numero": 14,
+      "cor": "Dourado",
+      "combina": "Virgem",
+      "humor": 4
+    },
+    "cancer": {
+      "geral": "O dia começa com uma energia de renovação para você. Arrisque um caminho diferente na rotina, ele pode render boas ideias.",
+      "amor": "Ciúmes não combinam com o clima do dia, prefira a confiança.",
+      "trabalho": "Organize a agenda para não se sobrecarregar.",
+      "saude": "Para a saúde, beba mais água e faça pausas ao longo do dia.",
+      "numero": 49,
+      "cor": "Verde",
+      "combina": "Escorpião",
+      "humor": 2
+    },
+    "leao": {
+      "geral": "Vênus traz leveza para as suas relações. Evite discussões desnecessárias e guarde energia para o que importa.",
+      "amor": "A sedução está em alta, aproveite para se mostrar.",
+      "trabalho": "Boa fase para negociar prazos e valores.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 12,
+      "cor": "Turquesa",
+      "combina": "Câncer",
+      "humor": 2
+    },
+    "virgem": {
+      "geral": "Saturno pede disciplina e recompensa a constância. Arrisque um caminho diferente na rotina, ele pode render boas ideias.",
+      "amor": "Quem está solteiro pode se surpreender com um reencontro.",
+      "trabalho": "No trabalho, sua dedicação será notada por quem decide.",
+      "saude": "Uma caminhada ao ar livre vai renovar suas energias.",
+      "numero": 43,
+      "cor": "Vinho",
+      "combina": "Libra",
+      "humor": 5
+    },
+    "libra": {
+      "geral": "Saturno pede disciplina e recompensa a constância. Arrisque um caminho diferente na rotina, ele pode render boas ideias.",
+      "amor": "Dedique tempo de qualidade a quem você ama.",
+      "trabalho": "No trabalho, sua dedicação será notada por quem decide.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 34,
+      "cor": "Verde",
+      "combina": "Câncer",
+      "humor": 3
+    },
+    "escorpiao": {
+      "geral": "Uma configuração tranquila no céu convida à reflexão. Uma conversa franca pode resolver um impasse antigo.",
+      "amor": "Ciúmes não combinam com o clima do dia, prefira a confiança.",
+      "trabalho": "Parcerias rendem mais do que esforços solitários agora.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 29,
+      "cor": "Laranja",
+      "combina": "Touro",
+      "humor": 2
+    },
+    "sagitario": {
+      "geral": "Júpiter amplia suas oportunidades, fique atento aos sinais. Pequenas conquistas vão somar mais do que você imagina.",
+      "amor": "Ciúmes não combinam com o clima do dia, prefira a confiança.",
+      "trabalho": "Uma oportunidade pode aparecer por indicação de um conhecido.",
+      "saude": "Reserve alguns minutos para respirar fundo e desacelerar.",
+      "numero": 15,
+      "cor": "Lilás",
+      "combina": "Gêmeos",
+      "humor": 4
+    },
+    "capricornio": {
+      "geral": "Júpiter amplia suas oportunidades, fique atento aos sinais. Alguém próximo pode precisar do seu apoio, esteja disponível.",
+      "amor": "Evite cobranças e aposte no diálogo carinhoso.",
+      "trabalho": "Parcerias rendem mais do que esforços solitários agora.",
+      "saude": "Reserve alguns minutos para respirar fundo e desacelerar.",
+      "numero": 50,
+      "cor": "Azul",
+      "combina": "Libra",
+      "humor": 5
+    },
+    "aquario": {
+      "geral": "O Sol destaca seus talentos naturais hoje. Cuidado com a pressa: revisar os detalhes evita retrabalho.",
+      "amor": "Quem está solteiro pode se surpreender com um reencontro.",
+      "trabalho": "Uma ideia criativa pode resolver um problema da equipe.",
+      "saude": "Para a saúde, beba mais água e faça pausas ao longo do dia.",
+      "numero": 31,
+      "cor": "Azul",
+      "combina": "Leão",
+      "humor": 1
+    },
+    "peixes": {
+      "geral": "Saturno pede disciplina e recompensa a constância. Evite discussões desnecessárias e guarde energia para o que importa.",
+      "amor": "A relação ganha força quando vocês planejam algo juntos.",
+      "trabalho": "Parcerias rendem mais do que esforços solitários agora.",
+      "saude": "Atividades que você gosta fazem bem para corpo e mente.",
+      "numero": 40,
+      "cor": "Prata",
+      "combina": "Libra",
+      "humor": 2
+    }
+  }
+}
