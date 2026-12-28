@@ -178,6 +178,13 @@ function agendarVirada() {
   }, proxima - agora);
 }
 
+// App instalado costuma voltar do segundo plano dias depois, com o timer acima congelado.
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden || dia?.data === chaveData(dataSelecionada())) return;
+  await renderGrade();
+  if (dialogo.open) sincronizar();
+});
+
 await renderGrade();
 sincronizar();
 agendarVirada();

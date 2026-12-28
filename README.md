@@ -10,6 +10,8 @@ Site estático com o horóscopo diário dos 12 signos, publicado no GitHub Pages
   compartilhamento do celular, onde o Instagram oferece "Story". Sem esse recurso
   (ex.: no computador), a imagem é baixada para postar manualmente. O Instagram não tem
   API para um site postar direto nos stories, por isso o caminho é a imagem.
+- PWA: pode ser instalado no celular ou no computador (botão "Instalar app"; no iPhone,
+  Compartilhar → Adicionar à Tela de Início) e abre sem internet depois da primeira visita.
 
 Os textos vêm de um banco de frases em português (`public/js/horoscopo.js`), sorteadas
 de forma determinística pela data e pelo signo: o mesmo dia sempre mostra o mesmo texto.
@@ -31,6 +33,7 @@ Para outra porta, defina `PORT` antes de rodar. Só montar: `npm run build`.
 - `public/`: o site (HTML, CSS e JS do navegador). `public/js/horoscopo.js` é o gerador, usado também no build.
 - `atualizador.js` e `dados/`: geração diária dos textos em `dados/AAAA-MM-DD.json`.
 - `scripts/build.js`: monta `_site/` com o site, uma página por signo e a API em JSON.
+- `public/sw.js`: service worker. O build preenche a lista de arquivos e a versão (hash do conteúdo).
 - `server.js`: servidor local de `_site/`.
 - `.github/workflows/horoscopo-diario.yml`: geração diária e deploy no Pages.
 
