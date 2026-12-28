@@ -1,7 +1,7 @@
 // Monta o site estático para o GitHub Pages em _site/.
 //
 //   _site/                              o site (cópia de public/)
-//   _site/<signo>/index.html            página já aberta no signo (ex.: /aries/)
+//   _site/<signo>/index.html            página só daquele signo (ex.: /aries/)
 //   _site/404.html                      página de erro
 //   _site/sw.js                         service worker, com a lista de arquivos e a versão
 //   _site/api/signos.json               lista dos signos
@@ -56,12 +56,15 @@ await rm(SAIDA, { recursive: true, force: true });
 await cp(join(RAIZ, "public"), SAIDA, { recursive: true });
 await writeFile(join(SAIDA, ".nojekyll"), "");
 
-// Páginas dos signos: a mesma index.html, com <base> apontando para a raiz do site.
+// Páginas dos signos: a mesma index.html, com <base> apontando para a raiz do site,
+// título próprio e a classe que esconde a grade.
 const index = await readFile(join(SAIDA, "index.html"), "utf8");
-const comBase = index.replace("<head>", '<head>\n  <base href="../">');
+const comBase = index
+  .replace("<head>", '<head>\n  <base href="../">')
+  .replace("<body>", '<body class="pagina-signo">');
 for (const s of SIGNOS) {
   await mkdir(join(SAIDA, s.id), { recursive: true });
-  await writeFile(join(SAIDA, s.id, "index.html"), comBase);
+  await writeFile(join(SAIDA, s.id, "index.html"), comBase.replace("<title>", `<title>${s.nome} · `));
 }
 
 // Service worker: recebe tudo que está em _site/ até aqui (o site, sem 404 nem API).

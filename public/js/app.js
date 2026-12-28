@@ -3,15 +3,21 @@ import { prepararStory, compartilharStory } from "./stories.js";
 
 const grade = document.getElementById("grade");
 const dataAtual = document.getElementById("data-atual");
-const dialogo = document.getElementById("detalhe");
-const conteudo = document.getElementById("detalhe-conteudo");
-const tituloBase = document.title;
+const detalhe = document.getElementById("detalhe");
 
 // Raiz do site, que no GitHub Pages fica em /<repositório>/. Tudo é montado a partir dela.
 const BASE = new URL("../", import.meta.url);
 const caminho = (sub = "") => `${BASE.pathname}${sub}`;
 
-let offset = 0;
+// O dia escolhido vai na URL (?dia=ontem ou ?dia=amanha), para acompanhar os links entre as páginas.
+const DIAS = { ontem: -1, amanha: 1 };
+const lerOffset = () => DIAS[new URLSearchParams(location.search).get("dia")] ?? 0;
+const sufixoDia = () => {
+  const nome = Object.keys(DIAS).find((n) => DIAS[n] === offset);
+  return nome ? `?dia=${nome}` : "";
+};
+
+let offset = lerOffset();
 let dia = null; // { data, atualizadoEm, signos: { aries: {...}, ... } }
 
 // Busca o JSON do dia publicado pelo GitHub Actions. Se ainda não existir
@@ -42,12 +48,10 @@ const estrelas = (n) => "★".repeat(n) + "☆".repeat(5 - n);
 const classeElemento = (s) => `elem-${s.elemento.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")}`;
 
 // Signo indicado no caminho da URL (.../aries/, .../touro/), ou undefined na página inicial.
-const signoDaUrl = () => {
-  const resto = location.pathname.startsWith(BASE.pathname) ? location.pathname.slice(BASE.pathname.length) : "";
-  return SIGNOS.find((s) => s.id === resto.replace(/\/$/, "").toLowerCase());
-};
+const resto = location.pathname.startsWith(BASE.pathname) ? location.pathname.slice(BASE.pathname.length) : "";
+const signoDaPagina = SIGNOS.find((s) => s.id === resto.replace(/\/$/, "").toLowerCase());
 
-async function renderGrade() {
+async function renderizar() {
   const data = dataSelecionada();
   const carregado = await carregarDia(data);
   if (carregado.data !== chaveData(dataSelecionada())) return; // outro clique chegou antes
@@ -56,14 +60,19 @@ async function renderGrade() {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
   dataAtual.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+  document.querySelectorAll(".datas button").forEach((b) => b.classList.toggle("ativo", Number(b.dataset.offset) === offset));
 
+  if (signoDaPagina) renderSigno(signoDaPagina);
+  else renderGrade();
+}
+
+function renderGrade() {
   grade.innerHTML = "";
   for (const signo of SIGNOS) {
     const h = dia.signos[signo.id];
     const card = document.createElement("a");
-    card.href = caminho(`${signo.id}/`);
+    card.href = caminho(`${signo.id}/${sufixoDia()}`);
     card.className = `card ${classeElemento(signo)}`;
-    card.id = `signo-${signo.id}`;
     card.innerHTML = `
       <span class="simbolo" aria-hidden="true">${signo.simbolo}</span>
       <span class="nome">${signo.nome}</span>
@@ -71,19 +80,14 @@ async function renderGrade() {
       <span class="estrelas" title="Energia do dia">${estrelas(h.humor)}</span>
       <span class="resumo">${h.geral}</span>
     `;
-    card.addEventListener("click", (e) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // nova aba continua funcionando
-      e.preventDefault();
-      navegar(signo);
-    });
     grade.appendChild(card);
   }
 }
 
-function abrir(signo) {
+function renderSigno(signo) {
   const h = dia.signos[signo.id];
-  document.title = `${signo.nome} · ${tituloBase}`;
-  conteudo.innerHTML = `
+  detalhe.innerHTML = `
+    <a class="voltar" href="${caminho(sufixoDia())}">← Todos os signos</a>
     <h2><span aria-hidden="true">${signo.simbolo}</span> ${signo.nome}</h2>
     <p class="periodo">${periodo(signo)} · ${signo.elemento}</p>
     <p class="estrelas">${estrelas(h.humor)}</p>
@@ -99,13 +103,12 @@ function abrir(signo) {
     <button type="button" class="compartilhar" disabled>📲 Compartilhar nos stories</button>
     <p class="aviso-story" role="status"></p>  `;
   prepararBotaoStory(signo, h);
-  if (!dialogo.open) dialogo.showModal();
 }
 
 // A imagem é gerada assim que o signo abre, para o toque no botão compartilhar na hora.
 function prepararBotaoStory(signo, h) {
-  const botao = conteudo.querySelector(".compartilhar");
-  const aviso = conteudo.querySelector(".aviso-story");
+  const botao = detalhe.querySelector(".compartilhar");
+  const aviso = detalhe.querySelector(".aviso-story");
   const data = dataSelecionada();
   const dataTexto = data.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
   const preparo = prepararStory({ signo, horoscopo: h, dataTexto, periodo: periodo(signo) });
@@ -121,28 +124,11 @@ function prepararBotaoStory(signo, h) {
   });
 }
 
-// Troca a URL para .../signo/ (ou a raiz) e sincroniza o diálogo.
-function navegar(signo) {
-  const destino = signo ? caminho(`${signo.id}/`) : caminho();
-  if (location.pathname !== destino) history.pushState(null, "", destino);
-  sincronizar();
-}
-
-function sincronizar() {
-  const signo = signoDaUrl();
-  if (signo) {
-    abrir(signo);
-  } else {
-    document.title = tituloBase;
-    if (dialogo.open) dialogo.close();
-  }
-}
-
 document.querySelectorAll(".datas button").forEach((btn) => {
   btn.addEventListener("click", () => {
     offset = Number(btn.dataset.offset);
-    document.querySelectorAll(".datas button").forEach((b) => b.classList.toggle("ativo", b === btn));
-    renderGrade().then(() => { if (dialogo.open) sincronizar(); });
+    history.replaceState(null, "", location.pathname + sufixoDia());
+    renderizar();
   });
 });
 
@@ -152,19 +138,8 @@ document.getElementById("form-nascimento").addEventListener("submit", (e) => {
   if (!valor) return;
   const [, m, d] = valor.split("-").map(Number);
   const signo = signoPorData(m, d);
-  if (!signo) return;
-  const card = document.getElementById(`signo-${signo.id}`);
-  document.querySelectorAll(".card.destaque").forEach((c) => c.classList.remove("destaque"));
-  card.classList.add("destaque");
-  card.scrollIntoView({ behavior: "smooth", block: "center" });
-  navegar(signo);
+  if (signo) location.href = caminho(`${signo.id}/${sufixoDia()}`);
 });
-
-dialogo.querySelector(".fechar").addEventListener("click", () => dialogo.close());
-dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
-// Fechar (botão, clique fora ou Esc) volta a URL para a página inicial.
-dialogo.addEventListener("close", () => { if (signoDaUrl()) navegar(null); });
-window.addEventListener("popstate", sincronizar);
 
 // Quem deixar a página aberta vê o horóscopo novo logo após a meia-noite.
 function agendarVirada() {
@@ -172,8 +147,7 @@ function agendarVirada() {
   const proxima = new Date(agora);
   proxima.setHours(24, 0, 5, 0);
   setTimeout(async () => {
-    await renderGrade();
-    if (dialogo.open) sincronizar();
+    await renderizar();
     agendarVirada();
   }, proxima - agora);
 }
@@ -181,10 +155,8 @@ function agendarVirada() {
 // App instalado costuma voltar do segundo plano dias depois, com o timer acima congelado.
 document.addEventListener("visibilitychange", async () => {
   if (document.hidden || dia?.data === chaveData(dataSelecionada())) return;
-  await renderGrade();
-  if (dialogo.open) sincronizar();
+  await renderizar();
 });
 
-await renderGrade();
-sincronizar();
+await renderizar();
 agendarVirada();

@@ -57,18 +57,18 @@ async function doSite(request, url) {
   return (await cache.match(url.origin + url.pathname)) || fetch(request);
 }
 
-// Horóscopo: rede primeiro; sem rede (ou lenta demais), a última resposta guardada.
-// Sem nenhuma das duas o erro chega à página, que gera o texto do dia localmente.
+// Horóscopo. O arquivo de um dia (AAAA-MM-DD) praticamente não muda: se já estiver
+// guardado, responde na hora e atualiza em segundo plano. Os demais ("hoje") tentam a
+// rede primeiro e usam a cópia guardada se ela falhar ou demorar.
+// Sem rede e sem cópia o erro chega à página, que gera o texto do dia localmente.
 async function daApi(e) {
   const cache = await caches.open(CACHE_API);
-  const rede = fetch(e.request).then(async (resp) => {
-    if (resp.ok) await guardar(cache, e.request, resp.clone()).catch(() => {});
-    return resp;
-  });
-  e.waitUntil(rede.catch(() => {}));
-
   const guardada = await cache.match(e.request);
+  const rede = fetch(e.request);
+  e.waitUntil(rede.then((resp) => resp.ok && guardar(cache, e.request, resp.clone())).catch(() => {}));
+
   if (!guardada) return rede;
+  if (/\/\d{4}-\d{2}-\d{2}(\/|\.json$)/.test(new URL(e.request.url).pathname)) return guardada;
   const limite = new Promise((ok) => setTimeout(ok, ESPERA_API, guardada));
   return Promise.race([rede.catch(() => guardada), limite]);
 }
