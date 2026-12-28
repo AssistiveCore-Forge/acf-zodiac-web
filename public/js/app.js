@@ -1,7 +1,6 @@
 import { SIGNOS, horoscopo, signoPorData, periodo, chaveData } from "./horoscopo.js";
 import { prepararStory, compartilharStory } from "./stories.js";
 
-const grade = document.getElementById("grade");
 const dataAtual = document.getElementById("data-atual");
 const detalhe = document.getElementById("detalhe");
 
@@ -9,15 +8,13 @@ const detalhe = document.getElementById("detalhe");
 const BASE = new URL("../", import.meta.url);
 const caminho = (sub = "") => `${BASE.pathname}${sub}`;
 
-// O dia escolhido vai na URL (?dia=ontem ou ?dia=amanha), para acompanhar os links entre as páginas.
+// Na página de um signo, o dia escolhido vai na URL (?dia=ontem ou ?dia=amanha).
 const DIAS = { ontem: -1, amanha: 1 };
-const lerOffset = () => DIAS[new URLSearchParams(location.search).get("dia")] ?? 0;
 const sufixoDia = () => {
   const nome = Object.keys(DIAS).find((n) => DIAS[n] === offset);
   return nome ? `?dia=${nome}` : "";
 };
 
-let offset = lerOffset();
 let dia = null; // { data, atualizadoEm, signos: { aries: {...}, ... } }
 
 // Busca o JSON do dia publicado pelo GitHub Actions. Se ainda não existir
@@ -45,49 +42,34 @@ function dataSelecionada() {
 }
 
 const estrelas = (n) => "★".repeat(n) + "☆".repeat(5 - n);
-const classeElemento = (s) => `elem-${s.elemento.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")}`;
 
 // Signo indicado no caminho da URL (.../aries/, .../touro/), ou undefined na página inicial.
 const resto = location.pathname.startsWith(BASE.pathname) ? location.pathname.slice(BASE.pathname.length) : "";
 const signoDaPagina = SIGNOS.find((s) => s.id === resto.replace(/\/$/, "").toLowerCase());
 
+let offset = (signoDaPagina && DIAS[new URLSearchParams(location.search).get("dia")]) || 0;
+
 async function renderizar() {
   const data = dataSelecionada();
-  const carregado = await carregarDia(data);
-  if (carregado.data !== chaveData(dataSelecionada())) return; // outro clique chegou antes
-  dia = carregado;
+  if (signoDaPagina) {
+    const carregado = await carregarDia(data);
+    if (carregado.data !== chaveData(dataSelecionada())) return; // outro clique chegou antes
+    dia = carregado;
+    document.querySelectorAll(".datas button").forEach((b) => b.classList.toggle("ativo", Number(b.dataset.offset) === offset));
+    renderSigno(signoDaPagina);
+  } else {
+    dia = { data: chaveData(data) }; // a página inicial só mostra a data
+  }
   const texto = data.toLocaleDateString("pt-BR", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
   dataAtual.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
-  document.querySelectorAll(".datas button").forEach((b) => b.classList.toggle("ativo", Number(b.dataset.offset) === offset));
-
-  if (signoDaPagina) renderSigno(signoDaPagina);
-  else renderGrade();
-}
-
-function renderGrade() {
-  grade.innerHTML = "";
-  for (const signo of SIGNOS) {
-    const h = dia.signos[signo.id];
-    const card = document.createElement("a");
-    card.href = caminho(`${signo.id}/${sufixoDia()}`);
-    card.className = `card ${classeElemento(signo)}`;
-    card.innerHTML = `
-      <span class="simbolo" aria-hidden="true">${signo.simbolo}</span>
-      <span class="nome">${signo.nome}</span>
-      <span class="periodo">${periodo(signo)}</span>
-      <span class="estrelas" title="Energia do dia">${estrelas(h.humor)}</span>
-      <span class="resumo">${h.geral}</span>
-    `;
-    grade.appendChild(card);
-  }
 }
 
 function renderSigno(signo) {
   const h = dia.signos[signo.id];
   detalhe.innerHTML = `
-    <a class="voltar" href="${caminho(sufixoDia())}">← Todos os signos</a>
+    <a class="voltar" href="${caminho()}">← Página inicial</a>
     <h2><span aria-hidden="true">${signo.simbolo}</span> ${signo.nome}</h2>
     <p class="periodo">${periodo(signo)} · ${signo.elemento}</p>
     <p class="estrelas">${estrelas(h.humor)}</p>
@@ -138,7 +120,7 @@ document.getElementById("form-nascimento").addEventListener("submit", (e) => {
   if (!valor) return;
   const [, m, d] = valor.split("-").map(Number);
   const signo = signoPorData(m, d);
-  if (signo) location.href = caminho(`${signo.id}/${sufixoDia()}`);
+  if (signo) location.href = caminho(`${signo.id}/`);
 });
 
 // Quem deixar a página aberta vê o horóscopo novo logo após a meia-noite.

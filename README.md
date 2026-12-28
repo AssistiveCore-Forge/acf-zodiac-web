@@ -2,10 +2,9 @@
 
 Site estático com o horóscopo diário dos 12 signos, publicado no GitHub Pages.
 
-- Grade com os 12 signos, resumo do dia e "energia" em estrelas.
+- Página inicial com a busca por aniversário, que leva à página do signo. Ela não lista os signos.
 - Cada signo tem página própria (`/aries/`, `/touro/`...), com amor, trabalho, saúde, número da sorte, cor e signo que combina.
 - Navegação entre ontem, hoje e amanhã (`?dia=ontem` e `?dia=amanha` na URL).
-- Campo de data de nascimento, que leva à página do signo.
 - Botão "Compartilhar nos stories": gera uma imagem 1080x1920 do signo do dia e abre o
   compartilhamento do celular, onde o Instagram oferece "Story". Sem esse recurso
   (ex.: no computador), a imagem é baixada para postar manualmente. O Instagram não tem
@@ -48,7 +47,7 @@ Os ids dos signos são `aries`, `touro`, `gemeos`, `cancer`, `leao`, `virgem`, `
 
 | Caminho | Retorno |
 | --- | --- |
-| `/` | Página com os 12 signos |
+| `/` | Página inicial, com a busca por aniversário |
 | `/<signo>/` | Página só daquele signo, ex.: `/aries/` |
 | `/api/signos.json` | Lista dos signos com período, elemento e links |
 | `/api/horoscopo.json` | Hoje, todos os signos |

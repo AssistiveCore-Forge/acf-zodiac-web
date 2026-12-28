@@ -57,7 +57,7 @@ await cp(join(RAIZ, "public"), SAIDA, { recursive: true });
 await writeFile(join(SAIDA, ".nojekyll"), "");
 
 // Páginas dos signos: a mesma index.html, com <base> apontando para a raiz do site,
-// título próprio e a classe que esconde a grade.
+// título próprio e a classe que mostra só o signo.
 const index = await readFile(join(SAIDA, "index.html"), "utf8");
 const comBase = index
   .replace("<head>", '<head>\n  <base href="../">')
