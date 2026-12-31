@@ -11,8 +11,8 @@ export const SIGNOS = [
   { id: "libra",       nome: "Libra",       simbolo: "♎", inicio: [9, 23],  fim: [10, 22], elemento: "Ar" },
   { id: "escorpiao",   nome: "Escorpião",   simbolo: "♏", inicio: [10, 23], fim: [11, 21], elemento: "Água" },
   { id: "sagitario",   nome: "Sagitário",   simbolo: "♐", inicio: [11, 22], fim: [12, 21], elemento: "Fogo" },
-  { id: "capricornio", nome: "Capricórnio", simbolo: "♑", inicio: [12, 22], fim: [1, 19],  elemento: "Terra" },
-  { id: "aquario",     nome: "Aquário",     simbolo: "♒", inicio: [1, 20],  fim: [2, 18],  elemento: "Ar" },
+  { id: "capricornio", nome: "Capricórnio", simbolo: "♑", inicio: [12, 22], fim: [1, 20],  elemento: "Terra" },
+  { id: "aquario",     nome: "Aquário",     simbolo: "♒", inicio: [1, 21],  fim: [2, 18],  elemento: "Ar" },
   { id: "peixes",      nome: "Peixes",      simbolo: "♓", inicio: [2, 19],  fim: [3, 20],  elemento: "Água" },
 ];
 
