@@ -1,0 +1,126 @@
+{
+  "data": "2027-01-02",
+  "atualizadoEm": "2027-01-01T10:23:50.561Z",
+  "signos": {
+    "aries": {
+      "geral": "Vênus traz leveza para as suas relações. Uma conversa franca pode resolver um impasse antigo.",
+      "amor": "Um convite inesperado pode mexer com o seu coração.",
+      "trabalho": "Uma oportunidade pode aparecer por indicação de um conhecido.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 9,
+      "cor": "Vinho",
+      "combina": "Câncer",
+      "humor": 4
+    },
+    "touro": {
+      "geral": "A Lua favorece decisões tomadas com calma hoje. Bom momento para organizar pendências e abrir espaço para o novo.",
+      "amor": "Um convite inesperado pode mexer com o seu coração.",
+      "trabalho": "Uma ideia criativa pode resolver um problema da equipe.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 1,
+      "cor": "Vermelho",
+      "combina": "Virgem",
+      "humor": 5
+    },
+    "gemeos": {
+      "geral": "Vênus traz leveza para as suas relações. Bom momento para organizar pendências e abrir espaço para o novo.",
+      "amor": "Dedique tempo de qualidade a quem você ama.",
+      "trabalho": "No trabalho, sua dedicação será notada por quem decide.",
+      "saude": "Atividades que você gosta fazem bem para corpo e mente.",
+      "numero": 37,
+      "cor": "Vinho",
+      "combina": "Virgem",
+      "humor": 5
+    },
+    "cancer": {
+      "geral": "Vênus traz leveza para as suas relações. Pequenas conquistas vão somar mais do que você imagina.",
+      "amor": "Evite cobranças e aposte no diálogo carinhoso.",
+      "trabalho": "Uma oportunidade pode aparecer por indicação de um conhecido.",
+      "saude": "Uma caminhada ao ar livre vai renovar suas energias.",
+      "numero": 21,
+      "cor": "Branco",
+      "combina": "Áries",
+      "humor": 3
+    },
+    "leao": {
+      "geral": "Júpiter amplia suas oportunidades, fique atento aos sinais. Cuidado com a pressa: revisar os detalhes evita retrabalho.",
+      "amor": "Quem está solteiro pode se surpreender com um reencontro.",
+      "trabalho": "Revise contas e evite gastos por impulso.",
+      "saude": "Atividades que você gosta fazem bem para corpo e mente.",
+      "numero": 8,
+      "cor": "Verde",
+      "combina": "Virgem",
+      "humor": 2
+    },
+    "virgem": {
+      "geral": "Marte dá o impulso que faltava para tirar planos do papel. Seu bom humor será contagiante e abrirá portas.",
+      "amor": "Ciúmes não combinam com o clima do dia, prefira a confiança.",
+      "trabalho": "Uma oportunidade pode aparecer por indicação de um conhecido.",
+      "saude": "Reserve alguns minutos para respirar fundo e desacelerar.",
+      "numero": 17,
+      "cor": "Azul",
+      "combina": "Escorpião",
+      "humor": 5
+    },
+    "libra": {
+      "geral": "O dia traz movimento e algumas surpresas agradáveis. Bom momento para organizar pendências e abrir espaço para o novo.",
+      "amor": "A sedução está em alta, aproveite para se mostrar.",
+      "trabalho": "Estudos e cursos estão favorecidos.",
+      "saude": "Para a saúde, beba mais água e faça pausas ao longo do dia.",
+      "numero": 35,
+      "cor": "Rosa",
+      "combina": "Escorpião",
+      "humor": 4
+    },
+    "escorpiao": {
+      "geral": "A Lua favorece decisões tomadas com calma hoje. Seu bom humor será contagiante e abrirá portas.",
+      "amor": "Dedique tempo de qualidade a quem você ama.",
+      "trabalho": "No trabalho, sua dedicação será notada por quem decide.",
+      "saude": "Alimentação leve ajuda a manter o ânimo em alta.",
+      "numero": 33,
+      "cor": "Turquesa",
+      "combina": "Sagitário",
+      "humor": 3
+    },
+    "sagitario": {
+      "geral": "Vênus traz leveza para as suas relações. Confie na sua intuição antes de responder a pedidos inesperados.",
+      "amor": "No amor, gestos simples falam mais alto que grandes declarações.",
+      "trabalho": "Uma ideia criativa pode resolver um problema da equipe.",
+      "saude": "Para a saúde, beba mais água e faça pausas ao longo do dia.",
+      "numero": 4,
+      "cor": "Laranja",
+      "combina": "Gêmeos",
+      "humor": 2
+    },
+    "capricornio": {
+      "geral": "O dia começa com uma energia de renovação para você. Bom momento para organizar pendências e abrir espaço para o novo.",
+      "amor": "A sedução está em alta, aproveite para se mostrar.",
+      "trabalho": "Revise contas e evite gastos por impulso.",
+      "saude": "Reserve alguns minutos para respirar fundo e desacelerar.",
+      "numero": 25,
+      "cor": "Prata",
+      "combina": "Escorpião",
+      "humor": 1
+    },
+    "aquario": {
+      "geral": "Mercúrio ilumina sua comunicação neste dia. Evite discussões desnecessárias e guarde energia para o que importa.",
+      "amor": "Ciúmes não combinam com o clima do dia, prefira a confiança.",
+      "trabalho": "Revise contas e evite gastos por impulso.",
+      "saude": "Atenção à postura e aos ombros tensos.",
+      "numero": 49,
+      "cor": "Turquesa",
+      "combina": "Virgem",
+      "humor": 3
+    },
+    "peixes": {
+      "geral": "Saturno pede disciplina e recompensa a constância. Uma conversa franca pode resolver um impasse antigo.",
+      "amor": "A relação ganha força quando vocês planejam algo juntos.",
+      "trabalho": "Uma ideia criativa pode resolver um problema da equipe.",
+      "saude": "Atenção à postura e aos ombros tensos.",
+      "numero": 29,
+      "cor": "Prata",
+      "combina": "Gêmeos",
+      "humor": 1
+    }
+  }
+}
