@@ -11,6 +11,7 @@ Site estático com o horóscopo diário dos 12 signos, publicado no GitHub Pages
   API para um site postar direto nos stories, por isso o caminho é a imagem.
 - PWA: pode ser instalado no celular ou no computador (botão "Instalar app"; no iPhone,
   Compartilhar → Adicionar à Tela de Início) e abre sem internet depois da primeira visita.
+  Uma mensagem pergunta se a pessoa quer instalar; quem recusa só é perguntado de novo após 30 dias.
 
 Os textos vêm de um banco de frases em português (`public/js/horoscopo.js`), sorteadas
 de forma determinística pela data e pelo signo: o mesmo dia sempre mostra o mesmo texto.

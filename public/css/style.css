@@ -44,6 +44,23 @@ button { font: inherit; cursor: pointer; }
 .instalar { margin-top: 1rem; color: var(--suave); }
 .instalar p { margin: 0.5rem 0 0; font-size: 0.85rem; }
 
+/* Mensagem que pergunta se a pessoa quer instalar o app, presa embaixo da tela. */
+.convite {
+  position: fixed; z-index: 1; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  max-width: 420px; margin: 0 auto; padding: 1.1rem 1.2rem;
+  border: 1px solid var(--borda); border-radius: 18px;
+  background: #1d1840; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.convite[hidden] { display: none; }
+.convite h2 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.convite p { margin: 0 0 1rem; color: var(--suave); line-height: 1.4; }
+.acoes { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.acoes button {
+  padding: 0.6rem 1.2rem; border-radius: 999px;
+  border: 1px solid var(--borda); background: transparent; color: var(--texto);
+}
+.acoes .aceitar { background: var(--destaque); border-color: var(--destaque); color: #222; font-weight: 700; }
+
 .periodo { font-size: 0.85rem; color: var(--suave); }
 .estrelas { color: var(--destaque); letter-spacing: 2px; }
 /* A página inicial só tem a busca por aniversário; a de um signo (.pagina-signo, posta no build), só ele. */
